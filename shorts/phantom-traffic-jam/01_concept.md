@@ -1,6 +1,6 @@
 # Stage 1 — Concept: "Why traffic jams appear out of nowhere"
 
-Status: **waiting for approval**
+Status: **approved, but with hook #2 (Bleeped Rage) instead of #1.** The sneeze moves into the mechanism beat as the cause revealed by the rewind. See 02_script.md.
 
 ## Five hook options
 
