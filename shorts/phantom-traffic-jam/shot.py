@@ -228,8 +228,11 @@ class Shot:
             K(A["faster"] - 0.4, C("mo", (3.4, 2.2, 2.3)), C("mo", seat("mo", (0, 0, 0.7))), 30, 0, 0.04, "Mo"),
             K(A["cuts"] + 0.15, C("mo", (4.2, -1.2, 2.3)), C("mo", (0, 2.5, 1.2)), 28, 0, 0.04, "cut in"),
             K(A["slams_on"] + 0.1, C(self.poor, (2.9, 8.6, 2.0)), C(self.poor, (0, 0, 0.9)), 30, 0, 0.04, "poor guy"),
-            K(A["congrats"] + 0.6, C("mo", (3.0, 1.6, 1.9)), C("mo", seat("mo", (0, 0, 0.72))), 32, 0, 0.03, "facepalm"),
-            K(A["second"] - 0.1, C("mo", (6.0, -28, 24.0)), C("mo", (0, -70, 0)), 26, 0, 0.08, "second jam"),
+            K(A["congrats"] + 0.5, C("mo", (3.0, 1.6, 1.9)), C("mo", seat("mo", (0, 0, 0.72))), 32, 0, 0.03, "congrats"),
+            K(A["mo12_end"] - 0.15, C("mo", (3.1, 1.1, 2.0)), C("mo", seat("mo", (0, 0, 0.70))), 31, 0, 0.03, "facepalm"),
+            K(A["mo12_end"] + 0.5, C("mo", (3.2, 0.7, 2.2)), C("mo", seat("mo", (0, 0, 0.66))), 30, 0, 0.03, "doh",
+              ease=0.15),                                              # hold on Mo through the THWAP
+            K(A["second"] + 0.15, C("mo", (6.0, -28, 24.0)), C("mo", (0, -70, 0)), 26, 0, 0.08, "second jam"),
             K(A["nana"] + 0.45, C("nana", (6.0, 80, 34)), C("nana", (0, 18, 0)), 28, 0, 0.12, "glide to Nana"),
             K(A["big"] + 0.3, C("nana", (3.0, 12, 4.0)), C("nana", (0.3, 1.0, 1.2)), 30, 0, 0.05, "big gap"),
             K(A["doesnt"], C("nana", (2.8, 5.6, 1.7)), C("nana", (0.35, 0.8, 1.5)), 24, 0, 0.04, "rolls"),

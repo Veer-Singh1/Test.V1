@@ -76,6 +76,7 @@ class Key:
     roll: float = 0.0          # degrees
     shake: float = 0.03        # handheld amplitude (metres at the eye)
     note: str = ""
+    ease: float = 1.0          # <1 slows the camera through this key (it still never stops)
 
 
 def _hermite(p0, p1, m0, m1, u, h):
@@ -123,11 +124,12 @@ class CameraPath:
         nb = [self._nb(i) for i in idx]
         tv = [key.v + off for key, off in nb]
         h = tv[2] - tv[1]
+        e1, e2 = nb[1][0].ease, nb[2][0].ease
         out = {}
         for name in ("eye", "tgt"):
             P = [Vector(getattr(key, name)()) for key, _ in nb]
-            m1 = (P[2] - P[0]) / (tv[2] - tv[0]) * self.tension
-            m2 = (P[3] - P[1]) / (tv[3] - tv[1]) * self.tension
+            m1 = (P[2] - P[0]) / (tv[2] - tv[0]) * self.tension * e1
+            m2 = (P[3] - P[1]) / (tv[3] - tv[1]) * self.tension * e2
             out[name] = _hermite(P[1], P[2], m1, m2, u, h)
         for name in ("lens", "roll", "shake"):
             P = [getattr(key, name) for key, _ in nb]

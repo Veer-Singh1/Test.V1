@@ -131,6 +131,8 @@ Then three camera hand-offs that became too fast at this pacing were smoothed:
 - **Mo → Nana:** a high glide that starts over the second jam.
 - **Circle track → Dave:** gets a high waypoint and more time.
 
+After checking the finished render, one beat was re-shot. Your take stretches "Congraaats… Mo.", so the camera had already left Mo when his facepalm landed. It now stays on him from "Congrats" through the THWAP and its hold, then rises to the second jam. A new `ease` option on camera keys (`lowpoly_kit/timeline.py`) slows the camera through a key without stopping it. Only the 134 frames around that beat (0:48–0:57) were re-rendered.
+
 ## Render stats (this machine: 4 CPU cores, no GPU)
 
 - **Preview v2 (this one):** 1,122 frames at 8 samples, three render workers. Total time: RENDER_V2.
