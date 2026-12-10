@@ -135,7 +135,7 @@ After checking the finished render, one beat was re-shot. Your take stretches "C
 
 ## Render stats (this machine: 4 CPU cores, no GPU)
 
-- **Preview v2 (this one):** 1,122 frames at 8 samples, three render workers. Total time: RENDER_V2.
+- **Preview v2 (this one):** 1,122 frames at 8 samples, three render workers. Total time: **about 2 h 25 min**, plus 18 min to re-render the 134 frames around the facepalm.
 - **Preview v1:**
   - 1,008 frames.
   - Two render workers in parallel.
