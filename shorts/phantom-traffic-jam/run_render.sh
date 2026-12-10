@@ -8,7 +8,7 @@ preset=$1; shift
 PY=${PY:-/home/user/tools/blender-venv/bin/python}
 cd "$(dirname "$0")"
 mkdir -p "frames/$preset/raw"
-log="frames/$preset/render.log"
+log="${LOG:-frames/$preset/render.log}"
 stall=0
 while true; do
   before=$(ls "frames/$preset/raw" | wc -l)

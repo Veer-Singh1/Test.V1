@@ -306,7 +306,7 @@ class Scene:
                 vis, ok = bands(i, lead_gap[i], v[i])
                 b["band"], b["gapok"] = float(vis), float(ok)
                 b.scale = (1.9, max(lead_gap[i] - 0.4, 0.1), 1)
-                b.hide_render = vis <= 0.01
+                b.hide_render = bool(vis <= 0.01)
             else:
                 b.hide_render = True
         for car in self.oncoming:

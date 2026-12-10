@@ -219,9 +219,9 @@ class Shot:
             K(A["backwards"] + 0.4, R(lambda t: jc(t) - 60, -1, 150), R(lambda t: jc(t) + 8, -1.5, 0), 50, 0, 0.2, "top-down"),
             K(A["cars22"] - 0.3, RG(0, -40, 105), RG(0, 2, 0), 32, 0, 0.2, "slide to ring"),
             K(A["nothing2"] + 0.2, RG(4, -82, 44), RG(0, 0, 0), 26, 0, 0.12, "ring"),
-            K(A["jammed"], RG(12, -74, 30), RG(0, 2, 0), 26, 0, 0.1, "ring jam"),
-            K(A["tailgates"] - 0.2, C("chad", (-6.0, -24, 14.0)), C("chad", (0, 6, 0.5)), 30, 0, 0.06, "meet Chad"),
-            K(A["zero"] + 0.3, C("chad", (1.3, 3.3, 1.25)), C("chad", seat("chad", (0, 0.15, 0.62))), 30, 0, 0.03, "tailgater"),
+            K(A["jammed"], RG(12, -74, 36), RG(0, 2, 0), 26, 0, 0.1, "ring jam"),
+            K(A["tailgates"] - 0.2, C("chad", (-6.0, -26, 19.0)), C("chad", (0, 6, 0.5)), 30, 0, 0.06, "meet Chad"),
+            K(A["zero"] + 0.6, C("chad", (2.7, 2.6, 1.6)), C("chad", seat("chad", (0, 0.15, 0.62))), 30, 0, 0.03, "tailgater"),
             K(A["slams"] - 0.2, C("chad", (1.0, 2.75, 1.22)), C("chad", seat("chad", (0, 0.15, 0.64))), 32, 0, 0.02, "slam"),
             K(A["bigger"], C("chad", (3.6, -6.0, 3.6)), C("chad", (0, -9, 0.5)), 30, 0, 0.05, "bigger"),
             K(A["mo"] + 0.1, C("mo", (5.0, -22, 12)), C("mo", (0, 6, 0.5)), 28, 0, 0.08, "to Mo"),
@@ -265,7 +265,7 @@ class Shot:
             return float(self.ring_a(v)), True
         return float(self.ring_h(v)), False
 
-    def bands(self, v, t):
+    def bands(self, v, t, eye=None):
         A, sim = self.A, self.sc.sim
         sel = None
         if A["but"] - 0.4 <= v < A["every"]:
@@ -283,7 +283,14 @@ class Shot:
             if i not in sel:
                 return 0.0, 0.0
             ok = force if force is not None else float(np.clip((gap / max(spd, 0.5) - 0.9) / 1.4, 0, 1))
-            return 0.85, ok
+            vis = 0.85
+            if eye is not None:  # a band running under the lens floods the frame: fade it out
+                (x, y, z), h = self.sc.car_pose(i, t)
+                d = 2.5 + gap / 2
+                mx, my = x - d * math.sin(h), y + d * math.cos(h)
+                near = math.hypot(eye.x - mx, eye.y - my) - gap / 2
+                vis *= tl.smooth01((near - 3.0) / 8.0) if eye.z < 12 else 1.0
+            return vis, ok
         return f
 
     def pose(self, v, cam):
@@ -291,10 +298,11 @@ class Shot:
         sc = self.sc
         t = self._t = self.t_sim(v)
         tr, av = self.ring_state(v)
-        s, spd, acc, ln, gaps = sc.apply(t, t_ring=tr, bands=self.bands(v, t), ring_av=av)
-        acting.perform(sc, self, v, t)
         c = self.path(v)
+        s, spd, acc, ln, gaps = sc.apply(t, t_ring=tr, bands=self.bands(v, t, c["eye"]), ring_av=av)
+        acting.perform(sc, self, v, t)
         eye, tgt = c["eye"], c["tgt"]
+        eye.z = max(eye.z, 0.9)  # spline undershoot must never put the lens in the tarmac
         dist = (tgt - eye).length
         hl, hr = tl.handheld(v, self.T, c["shake"], 0.0012 + c["shake"] * 0.01)
         kick = tl.impulse(v, self.A["slams"], 0.5, 0.06) + tl.impulse(v, self.A["slams_on"], 0.45, 0.05)

@@ -25,6 +25,11 @@ PALETTE = {
 
 # ---------------------------------------------------------------- render
 def setup_render(res=(1080, 1920), samples=32, fps=30, look="AgX - Medium High Contrast", bloom=True):
+    # Headless software GL (Mesa llvmpipe) segfaults when Blender's timed GPU garbage collectors
+    # free idle vertex buffers / textures (60 s / 120 s timers): keep everything resident.
+    sysp = bpy.context.preferences.system
+    sysp.texture_time_out, sysp.texture_collection_rate = 0, 3600
+    sysp.vbo_time_out, sysp.vbo_collection_rate = 0, 3600
     sc = bpy.context.scene
     sc.render.engine = "BLENDER_EEVEE"
     sc.render.resolution_x, sc.render.resolution_y = res
