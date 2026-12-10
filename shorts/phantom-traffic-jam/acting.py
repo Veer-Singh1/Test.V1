@@ -128,8 +128,8 @@ def mo(c, v, t, shot):
     shot.sc.car("mo")["steer"].rotation_euler = (math.radians(-62), math.radians(steer * 1.6), 0)
     back = tl.window(t, t_mo + 0.6, t_mo + 1.6, 0.3)                 # glance back at the chaos
     add(rots, "head", dz=-60 * back)
-    # facepalm on "Congrats, Mo": wind-up, THWAP, hold, release
-    f0 = A["congrats"] + 0.05
+    # facepalm right after "Congrats, Mo.": wind-up, THWAP, hold, release
+    f0 = A["mo12_end"] - 0.2
     x = v - f0
     if 0 <= x < (A["jam12"] + 0.7 - f0):
         up = smooth(x / 0.3)

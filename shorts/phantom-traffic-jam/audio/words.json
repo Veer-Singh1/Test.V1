@@ -3,1204 +3,1204 @@
   "i": 0,
   "line": 1,
   "word": "There's",
-  "start": 0.351,
-  "end": 0.662
+  "start": 0.48,
+  "end": 0.835
  },
  {
   "i": 1,
   "line": 1,
   "word": "no",
-  "start": 0.662,
-  "end": 0.829
+  "start": 0.835,
+  "end": 1.022
  },
  {
   "i": 2,
   "line": 1,
   "word": "accident.",
-  "start": 0.829,
-  "end": 1.395
+  "start": 1.022,
+  "end": 1.733
  },
  {
   "i": 3,
   "line": 1,
   "word": "There",
-  "start": 1.776,
-  "end": 2.022
+  "start": 2.051,
+  "end": 2.445
  },
  {
   "i": 4,
   "line": 1,
   "word": "NEVER",
-  "start": 2.022,
-  "end": 2.285
+  "start": 2.445,
+  "end": 2.737
  },
  {
   "i": 5,
   "line": 1,
   "word": "was.",
-  "start": 2.285,
-  "end": 2.702
+  "start": 2.737,
+  "end": 3.214
  },
  {
   "i": 6,
   "line": 2,
   "word": "No",
-  "start": 3.0,
-  "end": 3.272
+  "start": 3.65,
+  "end": 4.026
  },
  {
   "i": 7,
   "line": 2,
   "word": "crash.",
-  "start": 3.272,
-  "end": 3.719
+  "start": 4.026,
+  "end": 4.633
  },
  {
   "i": 8,
   "line": 2,
   "word": "No",
-  "start": 3.719,
-  "end": 3.917
+  "start": 4.633,
+  "end": 4.951
  },
  {
   "i": 9,
   "line": 2,
   "word": "roadworks.",
-  "start": 3.917,
-  "end": 4.496
+  "start": 4.951,
+  "end": 5.69
  },
  {
   "i": 10,
   "line": 2,
   "word": "And",
-  "start": 4.496,
-  "end": 4.75
+  "start": 5.69,
+  "end": 6.124
  },
  {
   "i": 11,
   "line": 2,
   "word": "at",
-  "start": 4.75,
-  "end": 4.89
+  "start": 6.124,
+  "end": 6.264
  },
  {
   "i": 12,
   "line": 2,
   "word": "the",
-  "start": 4.89,
-  "end": 4.961
+  "start": 6.264,
+  "end": 6.335
  },
  {
   "i": 13,
   "line": 2,
   "word": "front?",
-  "start": 4.961,
-  "end": 5.351
+  "start": 6.335,
+  "end": 6.821
  },
  {
   "i": 14,
   "line": 2,
   "word": "Nothing.",
-  "start": 5.351,
-  "end": 5.855
+  "start": 6.821,
+  "end": 7.549
  },
  {
   "i": 15,
   "line": 2,
   "word": "Just",
-  "start": 5.855,
-  "end": 6.232
+  "start": 7.549,
+  "end": 8.106
  },
  {
   "i": 16,
   "line": 2,
   "word": "open",
-  "start": 6.232,
-  "end": 6.57
+  "start": 8.106,
+  "end": 8.444
  },
  {
   "i": 17,
   "line": 2,
   "word": "road.",
-  "start": 6.57,
-  "end": 6.89
+  "start": 8.444,
+  "end": 8.775
  },
  {
   "i": 18,
   "line": 3,
   "word": "Rewind",
-  "start": 7.307,
-  "end": 7.724
+  "start": 9.1,
+  "end": 9.781
  },
  {
   "i": 19,
   "line": 3,
   "word": "a",
-  "start": 7.724,
-  "end": 7.768
+  "start": 9.781,
+  "end": 9.831
  },
  {
   "i": 20,
   "line": 3,
   "word": "few",
-  "start": 7.768,
-  "end": 8.009
+  "start": 9.825,
+  "end": 10.086
  },
  {
   "i": 21,
   "line": 3,
   "word": "minutes",
-  "start": 8.009,
-  "end": 8.408
+  "start": 10.086,
+  "end": 10.805
  },
  {
   "i": 22,
   "line": 3,
   "word": "Kev",
-  "start": 8.912,
-  "end": 9.241
+  "start": 11.025,
+  "end": 11.434
  },
  {
   "i": 23,
   "line": 3,
   "word": "sneezed.",
-  "start": 9.241,
-  "end": 9.82
+  "start": 11.434,
+  "end": 12.073
  },
  {
   "i": 24,
   "line": 4,
   "word": "Half",
-  "start": 10.939,
-  "end": 11.316
+  "start": 13.04,
+  "end": 13.45
  },
  {
   "i": 25,
   "line": 4,
   "word": "a",
-  "start": 11.316,
-  "end": 11.36
+  "start": 13.45,
+  "end": 13.5
  },
  {
   "i": 26,
   "line": 4,
   "word": "second",
-  "start": 11.36,
-  "end": 11.754
+  "start": 13.494,
+  "end": 13.828
  },
  {
   "i": 27,
   "line": 4,
   "word": "on",
-  "start": 11.754,
-  "end": 11.912
+  "start": 13.828,
+  "end": 13.966
  },
  {
   "i": 28,
   "line": 4,
   "word": "the",
-  "start": 11.912,
-  "end": 11.965
+  "start": 13.966,
+  "end": 14.019
  },
  {
   "i": 29,
   "line": 4,
   "word": "brakes.",
-  "start": 11.965,
-  "end": 12.408
+  "start": 14.019,
+  "end": 14.491
  },
  {
   "i": 30,
   "line": 4,
   "word": "That's",
-  "start": 12.408,
-  "end": 12.684
+  "start": 14.491,
+  "end": 14.938
  },
  {
   "i": 31,
   "line": 4,
   "word": "it.",
-  "start": 12.684,
-  "end": 12.851
+  "start": 14.938,
+  "end": 15.125
  },
  {
   "i": 32,
   "line": 5,
   "word": "But",
-  "start": 13.232,
-  "end": 13.482
+  "start": 15.52,
+  "end": 15.777
  },
  {
   "i": 33,
   "line": 5,
   "word": "the",
-  "start": 13.482,
-  "end": 13.539
+  "start": 15.777,
+  "end": 15.872
  },
  {
   "i": 34,
   "line": 5,
   "word": "driver",
-  "start": 13.539,
-  "end": 13.947
+  "start": 15.872,
+  "end": 16.26
  },
  {
   "i": 35,
   "line": 5,
   "word": "behind",
-  "start": 13.947,
-  "end": 14.342
+  "start": 16.26,
+  "end": 16.717
  },
  {
   "i": 36,
   "line": 5,
   "word": "reacts",
-  "start": 14.342,
-  "end": 14.732
+  "start": 16.717,
+  "end": 17.185
  },
  {
   "i": 37,
   "line": 5,
   "word": "late",
-  "start": 14.732,
-  "end": 15.018
+  "start": 17.185,
+  "end": 17.511
  },
  {
   "i": 38,
   "line": 5,
   "word": "and",
-  "start": 15.417,
-  "end": 15.662
+  "start": 17.731,
+  "end": 17.976
  },
  {
   "i": 39,
   "line": 5,
   "word": "brakes",
-  "start": 15.662,
-  "end": 15.952
+  "start": 17.976,
+  "end": 18.266
  },
  {
   "i": 40,
   "line": 5,
   "word": "HARDER.",
-  "start": 15.952,
-  "end": 16.412
+  "start": 18.266,
+  "end": 18.826
  },
  {
   "i": 41,
   "line": 6,
   "word": "The",
-  "start": 16.829,
-  "end": 17.0
+  "start": 19.12,
+  "end": 19.317
  },
  {
   "i": 42,
   "line": 6,
   "word": "next",
-  "start": 17.0,
-  "end": 17.303
+  "start": 19.317,
+  "end": 19.62
  },
  {
   "i": 43,
   "line": 6,
   "word": "one,",
-  "start": 17.303,
-  "end": 17.618
+  "start": 19.62,
+  "end": 19.935
  },
  {
   "i": 44,
   "line": 6,
   "word": "harder",
-  "start": 17.618,
-  "end": 18.061
+  "start": 19.935,
+  "end": 20.393
  },
  {
   "i": 45,
   "line": 6,
   "word": "still.",
-  "start": 18.061,
-  "end": 18.496
+  "start": 20.393,
+  "end": 20.873
  },
  {
   "i": 46,
   "line": 7,
   "word": "In",
-  "start": 18.917,
-  "end": 19.132
+  "start": 21.16,
+  "end": 21.426
  },
  {
   "i": 47,
   "line": 7,
   "word": "heavy",
-  "start": 19.132,
-  "end": 19.399
+  "start": 21.426,
+  "end": 21.735
  },
  {
   "i": 48,
   "line": 7,
   "word": "traffic,",
-  "start": 19.399,
-  "end": 19.965
+  "start": 21.735,
+  "end": 22.389
  },
  {
   "i": 49,
   "line": 7,
   "word": "one",
-  "start": 19.965,
-  "end": 20.259
+  "start": 22.389,
+  "end": 22.879
  },
  {
   "i": 50,
   "line": 7,
   "word": "tiny",
-  "start": 20.259,
-  "end": 20.588
+  "start": 22.879,
+  "end": 23.344
  },
  {
   "i": 51,
   "line": 7,
   "word": "tap",
-  "start": 20.588,
-  "end": 20.882
+  "start": 23.344,
+  "end": 23.681
  },
  {
   "i": 52,
   "line": 7,
   "word": "becomes",
-  "start": 20.882,
-  "end": 21.276
+  "start": 23.681,
+  "end": 24.352
  },
  {
   "i": 53,
   "line": 7,
   "word": "a",
-  "start": 21.276,
-  "end": 21.32
+  "start": 24.352,
+  "end": 24.402
  },
  {
   "i": 54,
   "line": 7,
   "word": "WAVE.",
-  "start": 21.32,
-  "end": 21.732
+  "start": 24.396,
+  "end": 24.888
  },
  {
   "i": 55,
   "line": 8,
   "word": "Every",
-  "start": 22.096,
-  "end": 22.504
+  "start": 25.1,
+  "end": 25.596
  },
  {
   "i": 56,
   "line": 8,
   "word": "car",
-  "start": 22.504,
-  "end": 22.759
+  "start": 25.596,
+  "end": 25.87
  },
  {
   "i": 57,
   "line": 8,
   "word": "moves",
-  "start": 22.759,
-  "end": 23.039
+  "start": 25.87,
+  "end": 26.178
  },
  {
   "i": 58,
   "line": 8,
   "word": "forward",
-  "start": 23.039,
-  "end": 23.557
+  "start": 26.178,
+  "end": 26.749
  },
  {
   "i": 59,
   "line": 8,
   "word": "but",
-  "start": 24.202,
-  "end": 24.452
+  "start": 27.023,
+  "end": 27.279
  },
  {
   "i": 60,
   "line": 8,
   "word": "the",
-  "start": 24.452,
-  "end": 24.513
+  "start": 27.279,
+  "end": 27.367
  },
  {
   "i": 61,
   "line": 8,
   "word": "jam",
-  "start": 24.513,
-  "end": 24.781
+  "start": 27.367,
+  "end": 27.815
  },
  {
   "i": 62,
   "line": 8,
   "word": "slides",
-  "start": 24.781,
-  "end": 25.171
+  "start": 27.815,
+  "end": 28.238
  },
  {
   "i": 63,
   "line": 8,
   "word": "BACKWARDS.",
-  "start": 25.171,
-  "end": 25.833
+  "start": 28.238,
+  "end": 29.04
  },
  {
   "i": 64,
   "line": 9,
   "word": "Japanese",
-  "start": 26.14,
-  "end": 26.743
+  "start": 29.29,
+  "end": 29.843
  },
  {
   "i": 65,
   "line": 9,
   "word": "scientists",
-  "start": 26.743,
-  "end": 27.552
+  "start": 29.843,
+  "end": 30.592
  },
  {
   "i": 66,
   "line": 9,
   "word": "tested",
-  "start": 27.552,
-  "end": 28.037
+  "start": 30.592,
+  "end": 31.151
  },
  {
   "i": 67,
   "line": 9,
   "word": "this:",
-  "start": 28.037,
-  "end": 28.441
+  "start": 31.151,
+  "end": 31.681
  },
  {
   "i": 68,
   "line": 9,
   "word": "22",
-  "start": 28.441,
-  "end": 28.603
+  "start": 31.681,
+  "end": 31.823
  },
  {
   "i": 69,
   "line": 9,
   "word": "cars,",
-  "start": 28.603,
-  "end": 29.007
+  "start": 31.823,
+  "end": 32.267
  },
  {
   "i": 70,
   "line": 9,
   "word": "one",
-  "start": 29.007,
-  "end": 29.25
+  "start": 32.267,
+  "end": 32.645
  },
  {
   "i": 71,
   "line": 9,
   "word": "circle,",
-  "start": 29.25,
-  "end": 29.816
+  "start": 32.645,
+  "end": 33.216
  },
  {
   "i": 72,
   "line": 9,
   "word": "nothing",
-  "start": 29.816,
-  "end": 30.382
+  "start": 33.216,
+  "end": 33.902
  },
  {
   "i": 73,
   "line": 9,
   "word": "in",
-  "start": 30.382,
-  "end": 30.544
+  "start": 33.902,
+  "end": 34.064
  },
  {
   "i": 74,
   "line": 9,
   "word": "the",
-  "start": 30.544,
-  "end": 30.786
+  "start": 34.064,
+  "end": 34.293
  },
  {
   "i": 75,
   "line": 9,
   "word": "way.",
-  "start": 30.786,
-  "end": 31.11
+  "start": 34.293,
+  "end": 34.51
  },
  {
   "i": 76,
   "line": 9,
   "word": "They",
-  "start": 31.364,
-  "end": 31.61
+  "start": 34.71,
+  "end": 34.956
  },
  {
   "i": 77,
   "line": 9,
   "word": "STILL",
-  "start": 31.61,
-  "end": 31.877
+  "start": 34.956,
+  "end": 35.448
  },
  {
   "i": 78,
   "line": 9,
   "word": "jammed.",
-  "start": 31.877,
-  "end": 32.311
+  "start": 35.448,
+  "end": 35.997
  },
  {
   "i": 79,
   "line": 10,
   "word": "Meet",
-  "start": 32.728,
-  "end": 33.022
+  "start": 36.33,
+  "end": 36.688
  },
  {
   "i": 80,
   "line": 10,
   "word": "Chad.",
-  "start": 33.022,
-  "end": 33.382
+  "start": 36.688,
+  "end": 37.296
  },
  {
   "i": 81,
   "line": 10,
   "word": "Chad",
-  "start": 33.382,
-  "end": 33.746
+  "start": 37.296,
+  "end": 38.083
  },
  {
   "i": 82,
   "line": 10,
   "word": "tailgates.",
-  "start": 33.746,
-  "end": 34.382
+  "start": 38.083,
+  "end": 38.939
  },
  {
   "i": 83,
   "line": 10,
   "word": "Zero",
-  "start": 34.382,
-  "end": 34.697
+  "start": 38.939,
+  "end": 39.521
  },
  {
   "i": 84,
   "line": 10,
   "word": "gap.",
-  "start": 34.697,
-  "end": 35.035
+  "start": 39.521,
+  "end": 39.898
  },
  {
   "i": 85,
   "line": 10,
   "word": "So",
-  "start": 35.035,
-  "end": 35.368
+  "start": 39.898,
+  "end": 40.374
  },
  {
   "i": 86,
   "line": 10,
   "word": "when",
-  "start": 35.368,
-  "end": 35.522
+  "start": 40.374,
+  "end": 40.536
  },
  {
   "i": 87,
   "line": 10,
   "word": "the",
-  "start": 35.522,
-  "end": 35.57
+  "start": 40.536,
+  "end": 40.607
  },
  {
   "i": 88,
   "line": 10,
   "word": "wave",
-  "start": 35.57,
-  "end": 35.86
+  "start": 40.607,
+  "end": 40.912
  },
  {
   "i": 89,
   "line": 10,
   "word": "hits",
-  "start": 35.86,
-  "end": 36.189
+  "start": 40.912,
+  "end": 41.389
  },
  {
   "i": 90,
   "line": 10,
   "word": "he",
-  "start": 36.877,
-  "end": 37.118
+  "start": 41.98,
+  "end": 42.3
  },
  {
   "i": 91,
   "line": 10,
   "word": "slams,",
-  "start": 37.118,
-  "end": 37.675
+  "start": 42.3,
+  "end": 43.143
  },
  {
   "i": 92,
   "line": 10,
   "word": "and",
-  "start": 37.675,
-  "end": 37.877
+  "start": 43.143,
+  "end": 43.371
  },
  {
   "i": 93,
   "line": 10,
   "word": "the",
-  "start": 37.877,
-  "end": 37.921
+  "start": 43.371,
+  "end": 43.427
  },
  {
   "i": 94,
   "line": 10,
   "word": "wave",
-  "start": 37.921,
-  "end": 38.219
+  "start": 43.42,
+  "end": 43.756
  },
  {
   "i": 95,
   "line": 10,
   "word": "gets",
-  "start": 38.219,
-  "end": 38.456
+  "start": 43.756,
+  "end": 44.082
  },
  {
   "i": 96,
   "line": 10,
   "word": "BIGGER.",
-  "start": 38.456,
-  "end": 38.838
+  "start": 44.082,
+  "end": 44.679
  },
  {
   "i": 97,
   "line": 11,
   "word": "Mo",
-  "start": 39.254,
-  "end": 39.504
+  "start": 44.99,
+  "end": 45.309
  },
  {
   "i": 98,
   "line": 11,
   "word": "thinks",
-  "start": 39.504,
-  "end": 39.82
+  "start": 45.309,
+  "end": 45.691
  },
  {
   "i": 99,
   "line": 11,
   "word": "the",
-  "start": 39.82,
-  "end": 39.895
+  "start": 45.691,
+  "end": 45.787
  },
  {
   "i": 100,
   "line": 11,
   "word": "next",
-  "start": 39.895,
-  "end": 40.197
+  "start": 45.787,
+  "end": 46.142
  },
  {
   "i": 101,
   "line": 11,
   "word": "lane",
-  "start": 40.197,
-  "end": 40.553
+  "start": 46.142,
+  "end": 46.373
  },
  {
   "i": 102,
   "line": 11,
   "word": "is",
-  "start": 40.553,
-  "end": 40.816
+  "start": 46.373,
+  "end": 46.501
  },
  {
   "i": 103,
   "line": 11,
   "word": "faster.",
-  "start": 40.816,
-  "end": 41.342
+  "start": 46.501,
+  "end": 47.027
  },
  {
   "i": 104,
   "line": 11,
   "word": "He",
-  "start": 41.342,
-  "end": 41.61
+  "start": 47.027,
+  "end": 47.375
  },
  {
   "i": 105,
   "line": 11,
   "word": "cuts",
-  "start": 41.61,
-  "end": 41.886
+  "start": 47.375,
+  "end": 47.69
  },
  {
   "i": 106,
   "line": 11,
   "word": "in",
-  "start": 41.886,
-  "end": 42.105
+  "start": 47.69,
+  "end": 47.97
  },
  {
   "i": 107,
   "line": 11,
   "word": "and",
-  "start": 42.557,
-  "end": 42.798
+  "start": 48.19,
+  "end": 48.431
  },
  {
   "i": 108,
   "line": 11,
   "word": "the",
-  "start": 42.798,
-  "end": 42.855
+  "start": 48.431,
+  "end": 48.488
  },
  {
   "i": 109,
   "line": 11,
   "word": "poor",
-  "start": 42.855,
-  "end": 43.083
+  "start": 48.488,
+  "end": 48.716
  },
  {
   "i": 110,
   "line": 11,
   "word": "guy",
-  "start": 43.083,
-  "end": 43.43
+  "start": 48.716,
+  "end": 49.063
  },
  {
   "i": 111,
   "line": 11,
   "word": "behind",
-  "start": 43.43,
-  "end": 43.912
+  "start": 49.063,
+  "end": 49.353
  },
  {
   "i": 112,
   "line": 11,
   "word": "him",
-  "start": 43.912,
-  "end": 44.061
+  "start": 49.353,
+  "end": 49.494
  },
  {
   "i": 113,
   "line": 11,
   "word": "slams",
-  "start": 44.061,
-  "end": 44.456
+  "start": 49.494,
+  "end": 49.969
  },
  {
   "i": 114,
   "line": 11,
   "word": "on.",
-  "start": 44.456,
-  "end": 44.741
+  "start": 49.969,
+  "end": 50.314
  },
  {
   "i": 115,
   "line": 12,
   "word": "Congrats,",
-  "start": 45.175,
-  "end": 45.825
+  "start": 50.62,
+  "end": 51.7
  },
  {
   "i": 116,
   "line": 12,
   "word": "Mo.",
-  "start": 45.825,
-  "end": 46.088
+  "start": 51.7,
+  "end": 52.12
  },
  {
   "i": 117,
   "line": 12,
   "word": "You",
-  "start": 46.088,
-  "end": 46.346
+  "start": 52.72,
+  "end": 52.981
  },
  {
   "i": 118,
   "line": 12,
   "word": "just",
-  "start": 46.346,
-  "end": 46.623
+  "start": 52.981,
+  "end": 53.119
  },
  {
   "i": 119,
   "line": 12,
   "word": "started",
-  "start": 46.623,
-  "end": 47.07
+  "start": 53.119,
+  "end": 53.408
  },
  {
   "i": 120,
   "line": 12,
   "word": "a",
-  "start": 47.07,
-  "end": 47.114
+  "start": 53.408,
+  "end": 53.444
  },
  {
   "i": 121,
   "line": 12,
   "word": "SECOND",
-  "start": 47.114,
-  "end": 47.509
+  "start": 53.44,
+  "end": 53.801
  },
  {
   "i": 122,
   "line": 12,
   "word": "jam.",
-  "start": 47.509,
-  "end": 47.908
+  "start": 53.801,
+  "end": 54.107
  },
  {
   "i": 123,
   "line": 13,
   "word": "Now",
-  "start": 48.325,
-  "end": 48.623
+  "start": 54.39,
+  "end": 54.725
  },
  {
   "i": 124,
   "line": 13,
   "word": "watch",
-  "start": 48.623,
-  "end": 48.908
+  "start": 54.725,
+  "end": 55.09
  },
  {
   "i": 125,
   "line": 13,
   "word": "Nana",
-  "start": 48.908,
-  "end": 49.175
+  "start": 55.09,
+  "end": 55.389
  },
  {
   "i": 126,
   "line": 13,
   "word": "Joy.",
-  "start": 49.175,
-  "end": 49.544
+  "start": 55.389,
+  "end": 55.846
  },
  {
   "i": 127,
   "line": 13,
   "word": "She",
-  "start": 49.544,
-  "end": 49.807
+  "start": 55.846,
+  "end": 56.269
  },
  {
   "i": 128,
   "line": 13,
   "word": "leaves",
-  "start": 49.807,
-  "end": 50.092
+  "start": 56.269,
+  "end": 56.634
  },
  {
   "i": 129,
   "line": 13,
   "word": "a",
-  "start": 50.092,
-  "end": 50.136
+  "start": 56.634,
+  "end": 56.723
  },
  {
   "i": 130,
   "line": 13,
   "word": "BIG",
-  "start": 50.136,
-  "end": 50.32
+  "start": 56.723,
+  "end": 57.182
  },
  {
   "i": 131,
   "line": 13,
   "word": "gap.",
-  "start": 50.32,
-  "end": 50.658
+  "start": 57.182,
+  "end": 57.547
  },
  {
   "i": 132,
   "line": 13,
   "word": "The",
-  "start": 50.658,
-  "end": 50.82
+  "start": 57.547,
+  "end": 57.962
  },
  {
   "i": 133,
   "line": 13,
   "word": "wave",
-  "start": 50.82,
-  "end": 51.145
+  "start": 57.962,
+  "end": 58.267
  },
  {
   "i": 134,
   "line": 13,
   "word": "arrives",
-  "start": 51.145,
-  "end": 51.763
+  "start": 58.267,
+  "end": 58.825
  },
  {
   "i": 135,
   "line": 13,
   "word": "she",
-  "start": 52.079,
-  "end": 52.377
+  "start": 59.005,
+  "end": 59.243
  },
  {
   "i": 136,
   "line": 13,
   "word": "doesn't",
-  "start": 52.377,
-  "end": 52.675
+  "start": 59.243,
+  "end": 59.541
  },
  {
   "i": 137,
   "line": 13,
   "word": "stop.",
-  "start": 52.675,
-  "end": 53.079
+  "start": 59.541,
+  "end": 60.025
  },
  {
   "i": 138,
   "line": 13,
   "word": "She",
-  "start": 53.079,
-  "end": 53.395
+  "start": 60.025,
+  "end": 60.381
  },
  {
   "i": 139,
   "line": 13,
   "word": "just",
-  "start": 53.395,
-  "end": 53.68
+  "start": 60.381,
+  "end": 60.666
  },
  {
   "i": 140,
   "line": 13,
   "word": "rolls.",
-  "start": 53.68,
-  "end": 54.14
+  "start": 60.666,
+  "end": 61.265
  },
  {
   "i": 141,
   "line": 14,
   "word": "The",
-  "start": 54.439,
-  "end": 54.601
+  "start": 61.51,
+  "end": 61.71
  },
  {
   "i": 142,
   "line": 14,
   "word": "wave",
-  "start": 54.601,
-  "end": 54.899
+  "start": 61.71,
+  "end": 62.046
  },
  {
   "i": 143,
   "line": 14,
   "word": "hits",
-  "start": 54.899,
-  "end": 55.162
+  "start": 62.046,
+  "end": 62.269
  },
  {
   "i": 144,
   "line": 14,
   "word": "her",
-  "start": 55.162,
-  "end": 55.289
+  "start": 62.269,
+  "end": 62.396
  },
  {
   "i": 145,
   "line": 14,
   "word": "gap",
-  "start": 55.289,
-  "end": 55.662
+  "start": 62.396,
+  "end": 62.789
  },
  {
   "i": 146,
   "line": 14,
   "word": "and",
-  "start": 56.096,
-  "end": 56.342
+  "start": 63.009,
+  "end": 63.266
  },
  {
   "i": 147,
   "line": 14,
   "word": "dies.",
-  "start": 56.342,
-  "end": 56.768
+  "start": 63.266,
+  "end": 63.921
  },
  {
   "i": 148,
   "line": 15,
   "word": "Scientists",
-  "start": 57.066,
-  "end": 57.761
+  "start": 64.17,
+  "end": 64.816
  },
  {
   "i": 149,
   "line": 15,
   "word": "tried",
-  "start": 57.761,
-  "end": 58.129
+  "start": 64.816,
+  "end": 65.184
  },
  {
   "i": 150,
   "line": 15,
   "word": "this",
-  "start": 58.129,
-  "end": 58.425
+  "start": 65.184,
+  "end": 65.517
  },
  {
   "i": 151,
   "line": 15,
   "word": "with",
-  "start": 58.425,
-  "end": 58.72
+  "start": 65.517,
+  "end": 65.855
  },
  {
   "i": 152,
   "line": 15,
   "word": "ONE",
-  "start": 58.72,
-  "end": 58.941
+  "start": 65.855,
+  "end": 66.136
  },
  {
   "i": 153,
   "line": 15,
   "word": "self-driving",
-  "start": 58.941,
-  "end": 59.827
+  "start": 66.136,
+  "end": 66.942
  },
  {
   "i": 154,
   "line": 15,
   "word": "car.",
-  "start": 59.827,
-  "end": 60.123
+  "start": 66.942,
+  "end": 67.178
  },
  {
   "i": 155,
   "line": 15,
   "word": "The",
-  "start": 60.377,
-  "end": 60.589
+  "start": 67.373,
+  "end": 67.53
  },
  {
   "i": 156,
   "line": 15,
   "word": "waves",
-  "start": 60.589,
-  "end": 61.015
+  "start": 67.53,
+  "end": 67.956
  },
  {
   "i": 157,
   "line": 15,
   "word": "vanished.",
-  "start": 61.015,
-  "end": 61.781
+  "start": 67.956,
+  "end": 69.102
  },
  {
   "i": 158,
   "line": 15,
   "word": "Fuel",
-  "start": 61.781,
-  "end": 62.122
+  "start": 69.102,
+  "end": 69.503
  },
  {
   "i": 159,
   "line": 15,
   "word": "use",
-  "start": 62.122,
-  "end": 62.377
+  "start": 69.503,
+  "end": 69.758
  },
  {
   "i": 160,
   "line": 15,
   "word": "dropped",
-  "start": 62.377,
-  "end": 62.973
+  "start": 69.758,
+  "end": 70.354
  },
  {
   "i": 161,
   "line": 15,
   "word": "by",
-  "start": 62.973,
-  "end": 63.143
+  "start": 70.354,
+  "end": 70.524
  },
  {
   "i": 162,
   "line": 15,
   "word": "up",
-  "start": 63.143,
-  "end": 63.314
+  "start": 70.524,
+  "end": 70.695
  },
  {
   "i": 163,
   "line": 15,
   "word": "to",
-  "start": 63.314,
-  "end": 63.484
+  "start": 70.695,
+  "end": 70.885
  },
  {
   "i": 164,
   "line": 15,
   "word": "40%.",
-  "start": 63.484,
-  "end": 63.825
+  "start": 70.885,
+  "end": 71.326
  },
  {
   "i": 165,
   "line": 16,
   "word": "So",
-  "start": 64.079,
-  "end": 64.43
+  "start": 71.55,
+  "end": 71.897
  },
  {
   "i": 166,
   "line": 16,
   "word": "leave",
-  "start": 64.43,
-  "end": 64.645
+  "start": 71.897,
+  "end": 72.161
  },
  {
   "i": 167,
   "line": 16,
   "word": "a",
-  "start": 64.645,
-  "end": 64.689
+  "start": 72.161,
+  "end": 72.216
  },
  {
   "i": 168,
   "line": 16,
   "word": "gap",
-  "start": 64.689,
-  "end": 65.061
+  "start": 72.216,
+  "end": 72.658
  },
  {
   "i": 169,
   "line": 16,
   "word": "or",
-  "start": 65.706,
-  "end": 65.947
+  "start": 73.028,
+  "end": 73.409
  },
  {
   "i": 170,
   "line": 16,
   "word": "become",
-  "start": 65.947,
-  "end": 66.281
+  "start": 73.409,
+  "end": 73.808
  },
  {
   "i": 171,
   "line": 16,
   "word": "Dave.",
-  "start": 66.281,
-  "end": 66.658
+  "start": 73.808,
+  "end": 74.233
  }
 ]

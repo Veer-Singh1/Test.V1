@@ -80,6 +80,7 @@ fx.add(sfx.impact(0.5), V_CHAD + 0.05, -12)
 fx.add(sfx.splash(0.8), V_CHAD + 0.25, -9)
 fx.add(sfx.ooh(1.5), V_CHAD + 0.5, -15)
 fx.add(sfx.squeal(0.7, 1500, 0.9), A["bigger"] - 0.1, -14)
+fx.add(sfx.whoosh(1.3, 250, 3200, 0.5), A["bigger_end"] - 0.3, -14)   # swoop back to Mo
 # ---- 11-12 Mo
 k = V_BLINK0
 while k < V_BLINK1:
@@ -89,7 +90,7 @@ while k < V_BLINK1:
 fx.add(sfx.squeal(0.5, 1800, 0.7), A["cuts"] + 0.1, -16)
 fx.add(sfx.squeal(1.0, 1650, 1.0), A["slams_on"] - 0.12, -9)
 fx.add(sfx.horn(0.8, 330), A["slams_on"] + 0.5, -13)
-fx.add(sfx.thwap(), A["congrats"] + 0.33, -6)
+fx.add(sfx.thwap(), A["mo12_end"] + 0.1, -6)
 fx.add(sfx.whoosh(0.8, 400, 2600, 0.4), A["second"] - 0.4, -18)
 # ---- 13-14 Nana: birds, the wave fizzles
 for at in (A["now"] + 0.4, A["big"] + 0.2, A["rolls"] - 0.2, A["dies"] + 0.6):

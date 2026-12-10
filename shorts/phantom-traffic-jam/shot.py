@@ -56,7 +56,7 @@ class Shot:
             jammed=W(9, "jammed", "end"), meet=W(10, "Meet"), tailgates=W(10, "tailgates"), zero=W(10, "Zero"),
             hits=W(10, "hits"), slams=W(10, "slams"), bigger=W(10, "BIGGER"), bigger_end=W(10, "BIGGER", "end"),
             mo=W(11, "Mo"), faster=W(11, "faster"), cuts=W(11, "cuts"), poor=W(11, "poor"), slams_on=W(11, "slams"),
-            congrats=W(12, "Congrats"), second=W(12, "SECOND"), jam12=W(12, "jam", "end"),
+            congrats=W(12, "Congrats"), mo12_end=W(12, "Mo.", "end"), second=W(12, "SECOND"), jam12=W(12, "jam", "end"),
             now=W(13, "Now"), nana=W(13, "Nana"), big=W(13, "BIG"), arrives=W(13, "arrives"),
             doesnt=W(13, "doesn't"), rolls=W(13, "rolls"), hits14=W(14, "hits"), dies=W(14, "dies"),
             scientists=W(15, "Scientists"), one=W(15, "ONE"), vanished=W(15, "vanished"), fuel=W(15, "Fuel"),
@@ -144,7 +144,7 @@ class Shot:
             (A["hits"], 69.6),
             (A["slams"], 71.0),                                       # Chad's slam (sim 71.0)
             (A["bigger_end"], 75.0),
-            (A["mo"] + 0.35, t_mo - 3.6),                             # hand-off to Mo (time-lapse)
+            (A["mo"] + 0.6, t_mo - 3.4),                              # hand-off to Mo (time-lapse)
             (A["cuts"], t_mo - 0.8),                                  # swerve starts on "cuts"
             (A["slams_on"], t_mo + 0.25),                             # the poor guy slams (slow motion)
             (A["congrats"], t_mo + 1.7),
@@ -223,14 +223,14 @@ class Shot:
             K(A["tailgates"] - 0.2, C("chad", (-6.0, -26, 19.0)), C("chad", (0, 6, 0.5)), 30, 0, 0.06, "meet Chad"),
             K(A["zero"] + 0.6, C("chad", (2.7, 2.6, 1.6)), C("chad", seat("chad", (0, 0.15, 0.62))), 30, 0, 0.03, "tailgater"),
             K(A["slams"] - 0.2, C("chad", (1.0, 2.75, 1.22)), C("chad", seat("chad", (0, 0.15, 0.64))), 32, 0, 0.02, "slam"),
-            K(A["bigger"], C("chad", (3.6, -6.0, 3.6)), C("chad", (0, -9, 0.5)), 30, 0, 0.05, "bigger"),
-            K(A["mo"] + 0.1, C("mo", (5.0, -22, 12)), C("mo", (0, 6, 0.5)), 28, 0, 0.08, "to Mo"),
+            K(A["bigger"], C("chad", (3.0, -14.0, 13.0)), C("chad", (0, -50, 0.5)), 28, 0, 0.06, "bigger: look back"),
+            K(A["mo"] + 0.45, C("mo", (4.0, -20, 22)), C("mo", (0, 14, 0.5)), 28, 0, 0.1, "to Mo (fly back)"),
             K(A["faster"] - 0.4, C("mo", (3.4, 2.2, 2.3)), C("mo", seat("mo", (0, 0, 0.7))), 30, 0, 0.04, "Mo"),
             K(A["cuts"] + 0.15, C("mo", (4.2, -1.2, 2.3)), C("mo", (0, 2.5, 1.2)), 28, 0, 0.04, "cut in"),
             K(A["slams_on"] + 0.1, C(self.poor, (2.9, 8.6, 2.0)), C(self.poor, (0, 0, 0.9)), 30, 0, 0.04, "poor guy"),
             K(A["congrats"] + 0.6, C("mo", (3.0, 1.6, 1.9)), C("mo", seat("mo", (0, 0, 0.72))), 32, 0, 0.03, "facepalm"),
-            K(A["second"] + 0.3, C("mo", (6.0, -14, 9.0)), C("mo", (0, -26, 0)), 26, 0, 0.06, "second jam"),
-            K(A["nana"], C("nana", (6.0, 110, 30)), C("nana", (0, 30, 0)), 28, 0, 0.1, "glide to Nana"),
+            K(A["second"] - 0.1, C("mo", (6.0, -28, 24.0)), C("mo", (0, -70, 0)), 26, 0, 0.08, "second jam"),
+            K(A["nana"] + 0.45, C("nana", (6.0, 80, 34)), C("nana", (0, 18, 0)), 28, 0, 0.12, "glide to Nana"),
             K(A["big"] + 0.3, C("nana", (3.0, 12, 4.0)), C("nana", (0.3, 1.0, 1.2)), 30, 0, 0.05, "big gap"),
             K(A["doesnt"], C("nana", (2.8, 5.6, 1.7)), C("nana", (0.35, 0.8, 1.5)), 24, 0, 0.04, "rolls"),
             K(A["rolls"] + 0.3, C("nana", (3.2, 1.2, 1.6)), C("nana", seat("nana", (0, 0, 0.7))), 30, 0, 0.03, "smile"),
@@ -238,21 +238,25 @@ class Shot:
             K(A["scientists"], C("nana", (6.0, -26, 26)), C("nana", (0, 80, 0)), 26, 0, 0.1, "crane up"),
             K(A["one"] + 0.4, RG(30, -84, 40), RG(0, 0, 0), 26, 0, 0.12, "ring AV"),
             K(A["vanished"] + 0.2, RG(-6, -80, 30), RG(0, 2, 0), 26, 0, 0.1, "ring smooth"),
-            K(A["forty"] + 0.2, RG(-40, -66, 34), RG(0, 0, 0), 26, 0, 0.1, "ring arc"),
-            K(A["gap16"] + 0.15, C("dave", (9.0, 42, 46)), C("dave", (0, 0, 0)), 26, 0, 0.1, "dive to Dave"),
+            K(A["forty"] - 0.3, RG(-40, -66, 34), RG(0, 0, 0), 26, 0, 0.1, "ring arc"),
+            K((A["forty"] + A["gap16"]) / 2 + 0.2, C("dave", (-45, 170, 80)), C("dave", (0, 40, 0)), 26, 0, 0.12, "high over"),
+            K(A["gap16"] + 0.4, C("dave", (9.0, 42, 46)), C("dave", (0, 0, 0)), 26, 0, 0.1, "dive to Dave"),
             K(A["become"] - 0.1, C("dave", (2.6, 10.5, 5.2)), C("dave", d_face), 27, 0, 0.04, "push in"),
             K(T - 1.15, C("dave", (0.9, 5.4, 2.7)), C("dave", seat("dave", (0, -0.6, 0.7))), 27, 0, 0.02, "through glass"),
             K(T, C("dave", (0.55, 2.95, 2.0)), C("dave", d_face), 28, 0, 0.012, "loop"),
         ]
+
+    SLACK = {"Kev": 1.0}   # keys reached straight out of the rewind ride their car only briefly
 
     def _bind(self, keys, slack=4.0):
         """A key rides its anchor only within +-slack sim-seconds of its own moment; outside that
         (rewinds, time-lapses) it holds still, so neighbouring keys never yank the camera."""
         for k in keys:
             t_key = float(self.clock(k.v))
+            sl = self.SLACK.get(k.note, slack)
             for name in ("eye", "tgt"):
                 fn = getattr(k, name)
-                setattr(k, name, (lambda fn=fn, t_key=t_key: fn(min(max(self._t, t_key - slack), t_key + slack))))
+                setattr(k, name, (lambda fn=fn, t_key=t_key, sl=sl: fn(min(max(self._t, t_key - sl), t_key + sl))))
         return keys
 
     # ------------------------------------------------------------- per-frame state
