@@ -27,6 +27,7 @@ ap.add_argument("--preset", default="preview")
 ap.add_argument("--clean", action="store_true", help="no word captions (for platform auto-captions)")
 ap.add_argument("--only", default=None, help="comma list of frame numbers")
 ap.add_argument("--encode", action="store_true")
+ap.add_argument("--skip-existing", action="store_true", help="only frames whose composite is missing or stale")
 ap.add_argument("--audio", default=str(HERE / "audio" / "mix.wav"))
 args = ap.parse_args([a for a in sys.argv[1:] if a != "--"])
 FR = HERE / "frames" / args.preset
@@ -102,7 +103,7 @@ def on_screen(xy, margin=0.05):
 
 
 def clampy(y):
-    return float(np.clip(y, IMG_H * 0.15, IMG_H * 0.77))
+    return float(np.clip(y, IMG_H * 0.15, IMG_H * 0.62))  # keep the caption band (0.70) clear
 
 
 def clampx(x, pad=0.18):
@@ -284,6 +285,9 @@ def overlay(img, v, info):
 frames = sorted(int(p.stem) for p in RAW.glob("*.png"))
 if args.only:
     frames = [int(x) for x in args.only.split(",")]
+if args.skip_existing:
+    frames = [f for f in frames if not (COMP / f"{f:05d}.png").exists()
+              or (COMP / f"{f:05d}.png").stat().st_mtime < (RAW / f"{f:05d}.png").stat().st_mtime]
 t0 = time.time()
 for n, f in enumerate(frames):
     v = f / FPS
@@ -307,6 +311,6 @@ if args.encode:
     if Path(args.audio).exists():
         cmd += ["-i", args.audio, "-c:a", "aac", "-b:a", "192k"]
     cmd += ["-c:v", "libx264", "-preset", "slow", "-crf", "19", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
-            "-t", f"{len(frames) / FPS:.3f}", str(out)]
+            "-t", f"{len(list(COMP.glob('*.png'))) / FPS:.3f}", str(out)]
     subprocess.run(cmd, check=True)
     print(f"[compose] wrote {out} ({out.stat().st_size / 1e6:.1f} MB)")

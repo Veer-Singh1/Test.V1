@@ -1,0 +1,144 @@
+# Stage 4: Preview render
+
+Status: **waiting for your notes**
+
+- **File:** `renders/phantom_traffic_jam_preview.mp4`
+- **Format:** 540×960, 15 fps, ~67 s, 8–12 samples, with the placeholder voice and the full sound design.
+- **Loop:** it's one unbroken camera move. The last frame flows straight into the first, so it loops seamlessly.
+
+The preview is for timing, story, camera and readability. It isn't for final image quality, which comes in Stage 5 (1080×1920, 30 fps, about 3× the samples). Low sample counts make the glass and the glowing gap bands grainier here.
+
+---
+
+## What to look at (and the mute test)
+
+Watch it once with sound and once on mute. Each idea should still land with no audio:
+
+| Time | Beat | What carries it with no sound |
+|---|---|---|
+| 0:00 | Hook: Dave screaming, "no accident" | `#@%!` bubble, camera pulls back over a huge queue |
+| 0:03 | "At the front? Nothing." | fly over the queue to the jam front, cars pulling away into open road, **???** |
+| 0:07 | Rewind | VHS "◀◀ REWIND", traffic runs backwards and the jam un-jams |
+| 0:10 | Kev sneezes | slow-motion sneeze through his windscreen, spray, **AH-CHOO!**, **½ SECOND** |
+| 0:13 | It grows | speed tags over each car behind: −7 → −18 → −29 → −45 → −55 km/h → **STOP**, red gap bands, **NO GAP = JAM** |
+| 0:21 | A wave | **WAVE** riding the brake lights |
+| 0:22 | Backwards | tilt-shift drone view, blue **CARS** arrow forward, yellow **JAM ~15 KM/H** arrow backward |
+| 0:26 | The circle | 22 cars, nothing in the way, they still jam: **22 CARS**, **NOTHING IN THE WAY**, **JAM!** |
+| 0:33 | Chad | tailgating with a red band, **TAILGATER**; the wave hits, **SLAM!**, coffee in his face |
+| 0:39 | Mo | indicator blinking, he cuts in, **CUT IN!**; the poor guy slams (slow motion); facepalm; **2ND JAM** |
+| 0:48 | Nana | long green band, **BIG GAP = FLOW**; her brake lights never come on; **WAVE: GONE** |
+| 0:57 | The proof | the same circle with one self-driving car (mint roof sensor): **1 SELF-DRIVING CAR**, waves smooth out, **UP TO 40% LESS FUEL** |
+| 1:04 | Loop | dive back down to Dave mid-scream, which is frame 1 again |
+
+---
+
+## How the shot is built (so you know what's easy to change)
+
+### Narration drives everything
+
+Every beat is tied to a word in `audio/words.json`. Examples:
+
+| Beat | Anchor word |
+|---|---|
+| The sneeze | "sneezed" |
+| Chad's slam | "slams" |
+| The facepalm | "Congrats" |
+| The self-driving car switching on | "ONE" |
+
+A new voice file re-times the camera, the traffic, the acting, the captions, the pills and the sound effects automatically.
+
+### One scene clock
+
+The traffic is a real simulation. A single curve maps video time to simulation time:
+
+| Video | Story time | Feel |
+|---|---|---|
+| 0:00–0:07 | now (sim 186 s →) | real time |
+| 0:07–0:09 | rewinds 174 s | tape-stop, then fast rewind |
+| 0:09–0:13 | the sneeze and the ½-second brake tap | slow motion (~0.3×) |
+| 0:13–0:21 | the wave growing car by car | ~1–1.6× |
+| 0:21–0:26 | from above | ~4× fast-forward |
+| 0:37 | Chad's slam | real time |
+| 0:41–0:44 | the cut-in and the slam behind it | slow motion (~0.4×) |
+| 0:48–0:57 | Nana absorbing the wave | ~2× |
+| 0:58–1:04 | while we're over the circle track | time-lapse back to "now" |
+
+### The camera
+
+- One spline through 45 keys. Its velocity never reaches zero, so the camera never stops.
+- Keys can ride a moving car. Each key follows its car only while the story time is near its own moment, so rewinds and time-lapses never yank the camera.
+- Handheld drift is loop-safe.
+- There's a small camera kick on the two slams.
+
+### Sound
+
+Everything is synthesized in code (`lowpoly_kit/sfx.py`), so there are no samples and nothing copyrighted:
+
+- **Effects:** bleeps, horns, whooshes, the tape rewind, the sneeze, tyre squeals, brake hiss, the coffee splash, a crowd "ooh", the indicator, the facepalm thwap, birds, a fizzle, chimes and a sparkle.
+- **Music:** a lo-fi bed that ducks under the voice. It shifts from pad to groove to tense (Chad and Mo), back to pad (Nana), then a lift (the proof).
+- **Loudness:** the mix is at -14 LUFS.
+
+---
+
+## Changes from the Stage 2 plan (all to keep the physics honest)
+
+- **Mo's cut-in**
+  - **Problem:** in the first sim run, Mo changed lanes while already stopped, so the car behind him "teleported" to a stop.
+  - **Fix:** the sim now runs twice and picks a real moment when Mo is still rolling (~19 km/h) and there's a 22 m gap. The car behind brakes hard, and four cars in that lane stop: a genuine second jam.
+- **Facepalm**
+  - **Problem:** in the simulation, Mo's old lane doesn't drive off.
+  - **Fix:** he glances back at the chaos he caused and facepalms on "Congrats, Mo".
+- **Circle track**
+  - **Retuned:**
+    - 22 cars on 230 m.
+    - Free flow at about 20 km/h.
+    - A stop-and-go jam forms by itself about 15 s after one tiny tap, as in Sugiyama et al.
+  - **Self-driving car:** it cruises at a slowly averaged speed with a big cushion, like the controller in Stern et al. 2018. The waves die out.
+  - **Moved:** the car park now sits beside the jam, so the camera reaches it with a short glide instead of a fast swing.
+- **Speed tags:** I added these during the relay ("−29 km/h" … "STOP"). They make "each driver brakes harder" readable on mute, which brake lights alone didn't.
+
+---
+
+## Placeholder voice and re-timing
+
+The voice is still the robotic Festival placeholder, because ElevenLabs had no credits left. When you have the real ElevenLabs file:
+
+```
+python retime.py path/to/elevenlabs_take.mp3
+```
+
+1. **Alignment:** the take is aligned to the script by a local forced aligner (`lowpoly_kit/align.py`: MFCC features plus dynamic time warping against the placeholder's exact word times). It needs no internet and no models.
+   - On a tempo- and pitch-shifted test take the error was 8 ms on average.
+   - With a changed timbre (formants, EQ, echo) it was 13 ms on average and 57 ms at worst.
+   - That's well under one frame.
+2. **Files:** it rewrites `audio/words.json` and `audio/lines.json`.
+3. **Mix:** it rebuilds the mix.
+
+The next render then follows the new timing automatically.
+
+---
+
+## Render stats (this machine: 4 CPU cores, no GPU)
+
+- **Preview:**
+  - 1,008 frames.
+  - Two render workers in parallel.
+  - About 12 s per frame on close-ups and less on wide shots.
+  - Total time: **about 2 h 55 min**, with 2–3 workers in parallel (5–9 frames a minute). The first 330 frames used 12 samples and the rest 8, to finish closer to the 3-hour estimate.
+- **Crashes:** the software renderer crashes now and then (a Mesa/llvmpipe segfault). The driver script (`run_render.sh`) restarts it, and only the frame in flight is lost.
+- **Final (Stage 5) estimate:** 2,016 frames at 1080×1920, about 18–21 hours on this machine. As noted in Stage 3, a computer with a GPU would do it in roughly 1–2 hours with the same scripts.
+
+---
+
+## Files
+
+| Path | What |
+|---|---|
+| `shot.py` | The whole shot: narration anchors, scene clock, camera keys, gap-band rules |
+| `acting.py` | Performances and props (sneeze spray, coffee, indicator) |
+| `compose.py` | Overlays: captions (1–2 words, emphasis in yellow), pills, bubbles, speed tags, arrows, VHS, tilt-shift, dither |
+| `mix.py` | Sound design and mix → `audio/mix.wav` |
+| `render.py`, `run_render.sh` | Resumable, crash-proof frame renderer |
+| `retime.py` | Swap in a new narration take and re-time everything |
+| `../lowpoly_kit/timeline.py` | Reusable: time warp, never-stopping camera spline, loop-safe noise |
+| `../lowpoly_kit/sfx.py` | Reusable: the procedural sound library |

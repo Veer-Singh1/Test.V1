@@ -21,7 +21,7 @@ sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
 
 PRESETS = {
     "animatic": dict(res=(270, 480), fps=15, samples=3),
-    "preview": dict(res=(540, 960), fps=15, samples=12),
+    "preview": dict(res=(540, 960), fps=15, samples=8),
     "final": dict(res=(1080, 1920), fps=30, samples=32),
 }
 
