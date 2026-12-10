@@ -3,7 +3,8 @@
 Status: **waiting for your notes**
 
 - **File:** `renders/phantom_traffic_jam_preview.mp4`
-- **Format:** 540×960, 15 fps, ~67 s, 8–12 samples, with the placeholder voice and the full sound design.
+- **Format:** 540×960, 15 fps, **74.8 s**, 8 samples, with **your ElevenLabs narration** and the full sound design.
+- **Earlier version:** v1, with the robotic placeholder voice (~67 s), is in the git history, commit `27b75f8`.
 - **Loop:** it's one unbroken camera move. The last frame flows straight into the first, so it loops seamlessly.
 
 The preview is for timing, story, camera and readability. It isn't for final image quality, which comes in Stage 5 (1080×1920, 30 fps, about 3× the samples). Low sample counts make the glass and the glowing gap bands grainier here.
@@ -18,17 +19,17 @@ Watch it once with sound and once on mute. Each idea should still land with no a
 |---|---|---|
 | 0:00 | Hook: Dave screaming, "no accident" | `#@%!` bubble, camera pulls back over a huge queue |
 | 0:03 | "At the front? Nothing." | fly over the queue to the jam front, cars pulling away into open road, **???** |
-| 0:07 | Rewind | VHS "◀◀ REWIND", traffic runs backwards and the jam un-jams |
-| 0:10 | Kev sneezes | slow-motion sneeze through his windscreen, spray, **AH-CHOO!**, **½ SECOND** |
-| 0:13 | It grows | speed tags over each car behind: −7 → −18 → −29 → −45 → −55 km/h → **STOP**, red gap bands, **NO GAP = JAM** |
-| 0:21 | A wave | **WAVE** riding the brake lights |
-| 0:22 | Backwards | tilt-shift drone view, blue **CARS** arrow forward, yellow **JAM ~15 KM/H** arrow backward |
-| 0:26 | The circle | 22 cars, nothing in the way, they still jam: **22 CARS**, **NOTHING IN THE WAY**, **JAM!** |
-| 0:33 | Chad | tailgating with a red band, **TAILGATER**; the wave hits, **SLAM!**, coffee in his face |
-| 0:39 | Mo | indicator blinking, he cuts in, **CUT IN!**; the poor guy slams (slow motion); facepalm; **2ND JAM** |
-| 0:48 | Nana | long green band, **BIG GAP = FLOW**; her brake lights never come on; **WAVE: GONE** |
-| 0:57 | The proof | the same circle with one self-driving car (mint roof sensor): **1 SELF-DRIVING CAR**, waves smooth out, **UP TO 40% LESS FUEL** |
-| 1:04 | Loop | dive back down to Dave mid-scream, which is frame 1 again |
+| 0:09 | Rewind | VHS "◀◀ REWIND", traffic runs backwards and the jam un-jams |
+| 0:11 | Kev sneezes | slow-motion sneeze through his windscreen, spray, **AH-CHOO!**, **½ SECOND** |
+| 0:15 | It grows | speed tags over each car behind: −7 → −18 → −29 → −45 → −55 km/h → **STOP**, red gap bands, **NO GAP = JAM** |
+| 0:24 | A wave | **WAVE** riding the brake lights |
+| 0:25 | Backwards | tilt-shift drone view, blue **CARS** arrow forward, yellow **JAM ~15 KM/H** arrow backward |
+| 0:29 | The circle | 22 cars, nothing in the way, they still jam: **22 CARS**, **NOTHING IN THE WAY**, **JAM!** |
+| 0:36 | Chad | tailgating with a red band, **TAILGATER**; the wave hits, **SLAM!**, coffee in his face |
+| 0:45 | Mo | indicator blinking, he cuts in, **CUT IN!**; the poor guy slams (slow motion); facepalm; **2ND JAM** |
+| 0:54 | Nana | long green band, **BIG GAP = FLOW**; her brake lights never come on; **WAVE: GONE** |
+| 1:04 | The proof | the same circle with one self-driving car (mint roof sensor): **1 SELF-DRIVING CAR**, waves smooth out, **UP TO 40% LESS FUEL** |
+| 1:11 | Loop | dive back down to Dave mid-scream, which is frame 1 again |
 
 ---
 
@@ -53,15 +54,15 @@ The traffic is a real simulation. A single curve maps video time to simulation t
 
 | Video | Story time | Feel |
 |---|---|---|
-| 0:00–0:07 | now (sim 186 s →) | real time |
-| 0:07–0:09 | rewinds 174 s | tape-stop, then fast rewind |
-| 0:09–0:13 | the sneeze and the ½-second brake tap | slow motion (~0.3×) |
-| 0:13–0:21 | the wave growing car by car | ~1–1.6× |
-| 0:21–0:26 | from above | ~4× fast-forward |
-| 0:37 | Chad's slam | real time |
-| 0:41–0:44 | the cut-in and the slam behind it | slow motion (~0.4×) |
-| 0:48–0:57 | Nana absorbing the wave | ~2× |
-| 0:58–1:04 | while we're over the circle track | time-lapse back to "now" |
+| 0:00–0:09 | now (sim 186 s →) | real time |
+| 0:09–0:11 | rewinds 174 s | tape-stop, then fast rewind |
+| 0:11–0:15 | the sneeze and the ½-second brake tap | slow motion (~0.3×) |
+| 0:15–0:24 | the wave growing car by car | ~1–1.6× |
+| 0:24–0:29 | from above | ~4× fast-forward |
+| 0:42 | Chad's slam | real time |
+| 0:47–0:49 | the cut-in and the slam behind it | slow motion (~0.4×) |
+| 0:54–1:03 | Nana absorbing the wave | ~2× |
+| 1:04–1:11 | while we're over the circle track | time-lapse back to "now" |
 
 ### The camera
 
@@ -99,34 +100,47 @@ Everything is synthesized in code (`lowpoly_kit/sfx.py`), so there are no sample
 
 ---
 
-## Placeholder voice and re-timing
+## Your ElevenLabs narration and re-timing
 
-The voice is still the robotic Festival placeholder, because ElevenLabs had no credits left. When you have the real ElevenLabs file:
+Your take (72.8 s) is in. `python retime.py <take>` did the following:
 
-```
-python retime.py path/to/elevenlabs_take.mp3
-```
+1. **Lead-in:** added 0.35 s of silence at the start, so the opening bleep (Dave's `#@%!`) plays before "There's".
+2. **Alignment:** aligned every word to the script with the local forced aligner (`lowpoly_kit/align.py`). Two improvements were needed for a different voice:
+   - It now shrinks the long holds in the placeholder reference before aligning.
+   - It removes a consistent ~0.13 s early bias and snaps line openings to real speech onsets.
+   - **Check:** all 16 line starts and ends land within 150 ms of the real pauses in your recording, most within 100 ms.
+3. **Hand fixes:** two places where your take ad-libs were checked against the waveform and fixed in `audio/align_fixes.json`:
 
-1. **Alignment:** the take is aligned to the script by a local forced aligner (`lowpoly_kit/align.py`: MFCC features plus dynamic time warping against the placeholder's exact word times). It needs no internet and no models.
-   - On a tempo- and pitch-shifted test take the error was 8 ms on average.
-   - With a changed timbre (formants, EQ, echo) it was 13 ms on average and 57 ms at worst.
-   - That's well under one frame.
-2. **Files:** it rewrites `audio/words.json` and `audio/lines.json`.
-3. **Mix:** it rebuilds the mix.
+   | Spot | What the take does | Original error |
+   |---|---|---|
+   | "he slams" | comes after the `[laughs]` | 0.3 s |
+   | "Congraats, Mo." | stretches the word | 0.5 s |
 
-The next render then follows the new timing automatically.
+4. **Holds:** inserted two short silences, as the placeholder had, so the jokes have room. Each goes at the quietest point right after the word:
 
----
+   | Where | Added | What plays in it |
+   |---|---|---|
+   | after "Kev sneezed." | 0.7 s | the slow-motion AH-CHOO |
+   | after "Congrats, Mo." | 0.6 s | the facepalm THWAP |
+
+5. **Result:** the video is now **74.8 s**, still inside the 45–75 s target. The sound mix was rebuilt to the new timing.
+
+Then three camera hand-offs that became too fast at this pacing were smoothed:
+
+- **Chad → Mo:** now a rising fly-back along the growing queue, with a whoosh.
+- **Mo → Nana:** a high glide that starts over the second jam.
+- **Circle track → Dave:** gets a high waypoint and more time.
 
 ## Render stats (this machine: 4 CPU cores, no GPU)
 
-- **Preview:**
+- **Preview v2 (this one):** 1,122 frames at 8 samples, three render workers. Total time: RENDER_V2.
+- **Preview v1:**
   - 1,008 frames.
   - Two render workers in parallel.
   - About 12 s per frame on close-ups and less on wide shots.
   - Total time: **about 2 h 55 min**, with 2–3 workers in parallel (5–9 frames a minute). The first 330 frames used 12 samples and the rest 8, to finish closer to the 3-hour estimate.
 - **Crashes:** the software renderer crashes now and then (a Mesa/llvmpipe segfault). The driver script (`run_render.sh`) restarts it, and only the frame in flight is lost.
-- **Final (Stage 5) estimate:** 2,016 frames at 1080×1920, about 18–21 hours on this machine. As noted in Stage 3, a computer with a GPU would do it in roughly 1–2 hours with the same scripts.
+- **Final (Stage 5) estimate:** 2,244 frames at 1080×1920 (74.8 s at 30 fps), about 20–24 hours on this machine. As noted in Stage 3, a computer with a GPU would do it in roughly 1–2 hours with the same scripts.
 
 ---
 
