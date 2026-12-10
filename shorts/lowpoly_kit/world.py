@@ -203,7 +203,8 @@ def build_road(road: Road, s0=-150, s1=3750, coll=None):
 
 
 # ---------------------------------------------------------------- terrain
-def build_terrain(road: Road, x_half=1400, y0=-600, y1=4400, cell=36.0, seed=1, coll=None):
+def build_terrain(road: Road, x_half=1400, y0=-600, y1=4400, cell=36.0, seed=1, coll=None, flat_zones=()):
+    """flat_zones: [(x, y, radius)] areas levelled to ground height (car parks etc.)."""
     coll = coll or collection("Terrain")
     rng = np.random.default_rng(seed)
     xs = np.arange(-x_half, x_half + cell, cell)
@@ -221,6 +222,9 @@ def build_terrain(road: Road, x_half=1400, y0=-600, y1=4400, cell=36.0, seed=1, 
     corridor = np.clip((d - 34) / 80, 0, 1) ** 1.5
     H = H * corridor - 0.25
     H = np.maximum(H, -0.25 + 0 * H) * (corridor > 0) + (-0.25) * (corridor <= 0)
+    for (zx, zy, zr) in flat_zones:
+        dz = np.hypot(X - zx, Y - zy)
+        H = H * np.clip((dz - zr) / 60.0, 0, 1) ** 1.5 + (-0.25) * (1 - np.clip((dz - zr) / 60.0, 0, 1) ** 1.5)
     me = bpy.data.meshes.new("terrain")
     ny, nx = X.shape
     verts = np.stack([X, Y, H], -1).reshape(-1, 3)
@@ -274,7 +278,7 @@ def tree_meshes():
     return out
 
 
-def scatter_trees(road: Road, height_fn, n=1400, seed=4, coll=None, s_range=(-200, 4000)):
+def scatter_trees(road: Road, height_fn, n=1400, seed=4, coll=None, s_range=(-200, 4000), exclude=()):
     coll = coll or collection("Trees")
     rng = random.Random(seed)
     meshes = tree_meshes()
@@ -289,7 +293,7 @@ def scatter_trees(road: Road, height_fn, n=1400, seed=4, coll=None, s_range=(-20
             off += 0
         p, h = road.at(np.array([s]), off)
         x, y = p[0][0], p[0][1]
-        if abs(off) > 1300:
+        if abs(off) > 1300 or any(math.hypot(x - ex, y - ey) < er for (ex, ey, er) in exclude):
             continue
         o = obj(f"tree{len(placed)}", rng.choice(meshes), coll=coll, loc=(x, y, height_fn(x, y) - 0.2))
         sc = rng.uniform(0.75, 1.5)

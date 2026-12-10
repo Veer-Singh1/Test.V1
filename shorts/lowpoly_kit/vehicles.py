@@ -191,3 +191,12 @@ def seat_point(car: dict, side: float = 0.42):
     cab_y = car["gy"] - 0.25 if car["Lg"] else car["L"] / 2 - 1.75
     z = zt - 0.38 if car["Lg"] else KINDS[car["kind"]][2] + 0.55
     return (side, cab_y, z)
+
+
+def clear_glass(body, alpha=0.22):
+    """Hero cars: give this body its own, clearer glass so the driver reads through it."""
+    for slot in body.material_slots:
+        if slot.material and slot.material.name.startswith("glass"):
+            m = slot.material.copy()
+            m.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = alpha
+            slot.material = m

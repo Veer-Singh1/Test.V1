@@ -11,3 +11,8 @@ venv/
 !shorts/**/style_frames/*.png
 shorts/**/style_frames/*_raw.png
 shorts/**/style_frames/*_preview*.png
+# shorts: rendered frame sequences and intermediate audio stay local
+shorts/**/frames/
+shorts/**/audio/mix_raw.wav
+shorts/**/audio/sfx.wav
+shorts/**/audio/music.wav

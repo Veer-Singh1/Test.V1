@@ -136,7 +136,7 @@ def gap_band() -> bpy.types.Material:
     mixc = nt.nodes.new("ShaderNodeMix"); mixc.data_type = "RGBA"
     mixc.inputs["A"].default_value = rgba("#FF3B30"); mixc.inputs["B"].default_value = rgba("#3BE36B")
     nt.links.new(ok.outputs["Fac"], mixc.inputs["Factor"])
-    em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = 3.0
+    em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = 1.5
     nt.links.new(mixc.outputs["Result"], em.inputs["Color"])
     tr = nt.nodes.new("ShaderNodeBsdfTransparent")
     mx = nt.nodes.new("ShaderNodeMixShader")
@@ -150,12 +150,12 @@ def gap_band() -> bpy.types.Material:
     nt.links.new(edge.outputs[0], soft.inputs["Value"])
     mul = nt.nodes.new("ShaderNodeMath"); mul.operation = "MULTIPLY"
     nt.links.new(soft.outputs["Result"], mul.inputs[0]); nt.links.new(vis.outputs["Fac"], mul.inputs[1])
-    mul2 = nt.nodes.new("ShaderNodeMath"); mul2.operation = "MULTIPLY"; mul2.inputs[1].default_value = 0.85
+    mul2 = nt.nodes.new("ShaderNodeMath"); mul2.operation = "MULTIPLY"; mul2.inputs[1].default_value = 0.6
     nt.links.new(mul.outputs[0], mul2.inputs[0])
     nt.links.new(mul2.outputs[0], mx.inputs["Fac"])
     nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2])
     _finish(m, mx.outputs[0])
-    m.surface_render_method = "DITHERED"
+    m.surface_render_method = "BLENDED"  # smooth alpha (dithered alpha speckles at low sample counts)
     _cache["gap:band"] = m
     return m
 

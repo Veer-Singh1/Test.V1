@@ -45,6 +45,8 @@ def pill(img, text, code, cx, cy, scale=1.0, size=62, rotate=0.0, outline=True):
     if scale <= 0.01:
         return img
     k = _scale_for(img) * scale
+    if size * k < 3:  # too small to see (first frame of a pop-in)
+        return img
     f = font(size * k)
     l, t, r, b = f.getbbox(text)
     tw, th = r - l, b - t
@@ -70,6 +72,8 @@ def caption(img, text, cx=None, cy=None, scale=1.0, size=96, highlight=None):
     k = _scale_for(img) * scale
     cx = img.width / 2 if cx is None else cx
     cy = img.height * 0.6 if cy is None else cy
+    if size * k < 3:
+        return img
     f = font(size * k)
     l, t, r, b = f.getbbox(text)
     lay = _layer(img)
@@ -90,6 +94,8 @@ def bubble(img, text, cx, cy, tail_to, scale=1.0, size=88, jitter=0):
     if scale <= 0.01:
         return img
     k = _scale_for(img) * scale
+    if size * k < 3:
+        return img
     f = font(size * k)
     l, t, r, b = f.getbbox(text)
     w, h = (r - l) + 90 * k, (b - t) + 70 * k

@@ -29,6 +29,9 @@ class Driver:
     absorb: bool = False  # jam-absorption driver (Nana)
     look: float = 350.0   # absorber look-ahead distance m
     vmin: float = 4.0     # absorber never drops below this unless forced
+    absorb_from: float = -1e9  # absorber logic switches on at this sim time (e.g. an AV taking over)
+    absorb_mode: str = "crawl"  # "crawl": ease off early to a slow steady speed (Nana);
+                                # "average": track the lane's mean speed with a big cushion (automated car)
 
 
 @dataclass
@@ -67,13 +70,15 @@ class TrafficSim:
         self.car_id = {(l, i): int(self.first[l] + i) for l in range(self.lanes) for i in range(counts[l])}
         P = {k: np.full(n, getattr(base, k), dtype=float) for k in ("v0", "T", "a", "b", "s0", "tau")}
         absorb = np.zeros(n, bool)
-        look = np.full(n, base.look); vmin = np.full(n, base.vmin)
+        look = np.full(n, base.look); vmin = np.full(n, base.vmin); absorb_from = np.full(n, base.absorb_from)
+        absorb_mode = np.full(n, base.absorb_mode, dtype=object)
         for (l, i), d in self.drivers.items():
             cid = self.car_id[(l, i)]
             for k in P:
                 P[k][cid] = getattr(d, k)
             absorb[cid] = d.absorb
-            look[cid], vmin[cid] = d.look, d.vmin
+            look[cid], vmin[cid], absorb_from[cid] = d.look, d.vmin, d.absorb_from
+            absorb_mode[cid] = d.absorb_mode
         # exact equilibrium start: per lane, find the common speed at which every driver's own
         # steady-state gap adds up to the ring length (so tailgaters and calm drivers start settled)
         v = np.zeros(n)
@@ -105,6 +110,7 @@ class TrafficSim:
         ev_lc = sorted([e for e in self.events if e.kind == "lane_change"], key=lambda e: e.t)
         done_lc = set()
         engaged_until = np.full(n, -1.0)
+        vfilt = np.full(n, -1.0)
         ri = 0
         for k in range(steps):
             t = k * self.dt
@@ -135,6 +141,19 @@ class TrafficSim:
                 # drains away in front of her before she reaches it.
                 ds_cur = (s[lead] - s) % self.L - VEH_LEN
                 for cid in np.where(absorb)[0]:
+                    if t < absorb_from[cid]:
+                        continue
+                    if absorb_mode[cid] == "average":
+                        # smooth automated car: cruise at a slowly-filtered average speed of its lane and let
+                        # its gap breathe, instead of copying the stop-and-go of the car ahead
+                        same = np.where(lane == lane[cid])[0]
+                        if vfilt[cid] < 0:
+                            vfilt[cid] = float(np.mean(v[same]))
+                        vfilt[cid] += (float(np.mean(v[same])) * 1.04 - vfilt[cid]) * self.dt / 25.0
+                        v_tar = min(vfilt[cid], max(ds_cur[cid] - P["s0"][cid], 0.0) / 0.8)
+                        a_abs = float(np.clip(0.35 * (v_tar - v[cid]), -1.5, 0.35))
+                        a_idm[cid] = min(a_abs, a_idm[cid]) if ds_cur[cid] < 3 else a_abs
+                        continue
                     same = np.where(lane == lane[cid])[0]
                     d_ahead = (s[same] - s[cid]) % self.L
                     m = (d_ahead > 1) & (d_ahead < look[cid])
@@ -211,10 +230,17 @@ class TrafficSim:
         return self._odo[i] + (f - i) * (self._odo[min(i + 1, len(self._odo) - 1)] - self._odo[i])
 
 
-def ring_sim(n=22, circumference=230.0, t_end=120.0, seed=5):
-    """Sugiyama-style ring: identical drivers, tiny noise, no bottleneck."""
-    sim = TrafficSim(L=circumference, lanes=1, per_lane=n, t_end=t_end)
+def ring_sim(n=22, circumference=230.0, t_end=150.0, seed=5, av_from=None, av_idx=0):
+    """Sugiyama-style ring (22 cars, 230 m, ~20 km/h free flow): identical drivers, one tiny brake
+    tap, no bottleneck; it jams by itself within ~15 s.
+    av_from: if set, car `av_idx` becomes a smooth automated car at that time (Stern et al. 2018) and
+    the stop-and-go waves die out (~80 s later)."""
+    sim = TrafficSim(L=circumference, lanes=1, per_lane=n, t_end=t_end, dt=1 / 30)
+    human = dict(v0=11.0, T=0.8, a=0.9, b=1.5, s0=1.2)
     for i in range(n):
-        sim.drivers[(0, i)] = Driver(v0=11.0, T=1.3, a=0.9, b=1.5, s0=2.0, tau=0.8)
+        sim.drivers[(0, i)] = Driver(tau=0.45, **human)
+    if av_from is not None:
+        sim.drivers[(0, av_idx)] = Driver(tau=0.2, absorb=True, look=circumference, absorb_from=av_from,
+                                          absorb_mode="average", **human)
     sim.events.append(Event("brake", t=4.0, lane=0, idx=7, dur=0.6, decel=2.0))
     return sim.run(seed)
