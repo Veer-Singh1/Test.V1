@@ -1,0 +1,18 @@
+# Narration source of truth. One line per numbered beat: "<id> | <text with ElevenLabs tags>".
+# Edit freely; keep the ids. Paste the text column into ElevenLabs (eleven_v4).
+1 | [deadpan] There's no accident. [short pause] There NEVER was.
+2 | [curious] No crash. No roadworks. And at the front? Nothing. Just open road.
+3 | [mischievously] Rewind a few minutes… [short pause] Kev sneezed.
+4 | [playful] Half a second on the brakes. That's it.
+5 | But the driver behind reacts late… and brakes HARDER.
+6 | The next one, harder still.
+7 | [excited] In heavy traffic, one tiny tap becomes a WAVE.
+8 | [amazed] Every car moves forward… [short pause] but the jam slides BACKWARDS.
+9 | [surprised] Japanese scientists tested this: 22 cars, one circle, nothing in the way. [short pause] They STILL jammed.
+10 | [sarcastic] Meet Chad. Chad tailgates. Zero gap. So when the wave hits… [pause] [laughs] he slams, and the wave gets BIGGER.
+11 | [mischievously] Mo thinks the next lane is faster. He cuts in… and the poor guy behind him slams on.
+12 | [sarcastic] Congrats, Mo. You just started a SECOND jam.
+13 | [warmly] Now watch Nana Joy. She leaves a BIG gap. The wave arrives… she doesn't stop. She just rolls.
+14 | [excited] The wave hits her gap… and dies.
+15 | [amazed] Scientists tried this with ONE self-driving car. [short pause] The waves vanished. Fuel use dropped by up to 40%.
+16 | [deadpan] So leave a gap… [short pause] or become Dave.

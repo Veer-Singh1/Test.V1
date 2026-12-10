@@ -6,3 +6,8 @@ venv/
 .env
 *.csv
 *.png
+
+# shorts: keep approved style frames, skip raw/preview renders
+!shorts/**/style_frames/*.png
+shorts/**/style_frames/*_raw.png
+shorts/**/style_frames/*_preview*.png
