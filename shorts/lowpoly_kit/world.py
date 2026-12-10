@@ -35,7 +35,9 @@ def setup_render(res=(1080, 1920), samples=32, fps=30, look="AgX - Medium High C
     for attr, val in [("use_shadows", True), ("shadow_ray_count", 2), ("shadow_step_count", 6),
                       ("use_raytracing", True), ("fast_gi_method", "GLOBAL_ILLUMINATION"),
                       ("use_fast_gi", True), ("fast_gi_distance", 6.0), ("fast_gi_resolution", "2"),
-                      ("horizon_quality", 0.5), ("use_gtao", True)]:
+                      ("horizon_quality", 0.5), ("use_gtao", True),
+                      # half-res virtual shadow maps: no visible change with the soft sun, ~2.3x faster close-ups
+                      ("shadow_resolution_scale", 0.5)]:
         if hasattr(ee, attr):
             try:
                 setattr(ee, attr, val)

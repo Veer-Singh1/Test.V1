@@ -15,6 +15,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
 
+import json  # noqa: E402
 import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 from PIL import Image  # noqa: E402
@@ -27,6 +28,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--preview", action="store_true")
 ap.add_argument("--only", default="hook,mechanism,fix")
 ap.add_argument("--out", default=str(HERE / "style_frames"))
+ap.add_argument("--samples", type=int, default=None, help="override EEVEE samples (render-time benchmarks)")
 args = ap.parse_args([a for a in sys.argv[1:] if a != "--"])
 OUT = Path(args.out); OUT.mkdir(parents=True, exist_ok=True)
 
@@ -34,11 +36,11 @@ t0 = time.time()
 sc = S.Scene()
 print(f"scene built in {time.time() - t0:.1f}s; cast = {sc.sim.cast}", flush=True)
 res = (540, 960) if args.preview else (1080, 1920)
-world.setup_render(res=res, samples=12 if args.preview else 48)
+world.setup_render(res=res, samples=args.samples or (12 if args.preview else 32))
 cam = camera.make_camera()
 
 
-import json, os  # noqa: E401
+import os  # noqa: E402
 CAP_Y = 0.70  # one caption line for the whole short (above the bottom 20% UI zone)
 HOOK_CAM, HOOK_TGT, HOOK_LENS = (0.55, 2.95, 2.0), (0.0, 0.0, 0.76), 28
 if os.environ.get("HOOKV"):
@@ -58,6 +60,7 @@ def cab_fill(body, seat, energy=18.0, off=(-0.35, 0.75, 0.95)):
     """Warm dusk bounce inside a hero's cab so the face reads through the glass."""
     fill = bpy.data.lights.new(f"fill_{body.name}", "POINT")
     fill.energy, fill.color, fill.shadow_soft_size = energy, (1.0, 0.78, 0.62), 0.25
+    fill.use_shadow = False  # a bounce light needs no shadow; shadowed point lights cost ~4x render time here
     fl = bpy.data.objects.new(fill.name, fill); bpy.context.scene.collection.objects.link(fl)
     fl.location = W(body, Vector(seat) + Vector(off))
     return fl
